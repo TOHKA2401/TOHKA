@@ -29,9 +29,9 @@
     --danger: #f43f5e;
     --holiday: #a855f7;
     --today-border: #38bdf8;
-    --today-border-dim: rgba(56, 189, 248, 0.58);
-    --today-glow: rgba(56, 189, 248, 0.48);
-    --today-glow-dim: rgba(56, 189, 248, 0.18);
+    --today-border-dim: rgba(56, 189, 248, 0.35);
+    --today-glow: rgba(56, 189, 248, 0.55);
+    --today-glow-dim: rgba(56, 189, 248, 0.12);
   }
 
   body.light-mode {
@@ -50,9 +50,9 @@
     --danger: #e11d48;
     --holiday: #7e22ce;
     --today-border: #0284c7;
-    --today-border-dim: rgba(2, 132, 199, 0.52);
-    --today-glow: rgba(2, 132, 199, 0.36);
-    --today-glow-dim: rgba(2, 132, 199, 0.14);
+    --today-border-dim: rgba(2, 132, 199, 0.28);
+    --today-glow: rgba(2, 132, 199, 0.52);
+    --today-glow-dim: rgba(2, 132, 199, 0.1);
   }
 
   body.light-mode header {
@@ -381,11 +381,11 @@
   @keyframes todayPulse {
     0%, 100% {
       border-color: var(--today-border-dim);
-      box-shadow: 0 0 4px 0 var(--today-glow-dim);
+      box-shadow: 0 0 0 1px var(--today-glow-dim), inset 0 0 4px var(--today-glow-dim);
     }
     50% {
       border-color: var(--today-border);
-      box-shadow: 0 0 11px 1px var(--today-glow);
+      box-shadow: 0 0 11px 1.5px var(--today-glow), inset 0 0 8px var(--today-glow-dim);
     }
   }
 
@@ -454,7 +454,7 @@
   }
 
   .day-cell.today {
-    border: 1.5px solid var(--today-border);
+    border: 2px solid var(--today-border);
     animation: todayPulse 3.2s ease-in-out infinite;
     z-index: 2;
   }

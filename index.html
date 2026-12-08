@@ -29,7 +29,8 @@
     --danger: #f43f5e;
     --holiday: #a855f7;
     --today-border: #ef4444;
-    --today-glow: rgba(239, 68, 68, 0.28);
+    --today-border-dim: rgba(239, 68, 68, 0.32);
+    --today-glow: rgba(239, 68, 68, 0.42);
   }
 
   body.light-mode {
@@ -48,7 +49,8 @@
     --danger: #e11d48;
     --holiday: #7e22ce;
     --today-border: #dc2626;
-    --today-glow: rgba(220, 38, 38, 0.22);
+    --today-border-dim: rgba(220, 38, 38, 0.28);
+    --today-glow: rgba(220, 38, 38, 0.32);
   }
 
   body.light-mode header {
@@ -103,11 +105,6 @@
 
   body.light-mode .day-cell.is-holiday .day-sub {
     color: #7e22ce;
-  }
-
-  body.light-mode .day-cell.today {
-    border: 1.5px solid var(--today-border);
-    box-shadow: 0 0 0 1px var(--today-glow);
   }
 
   body.light-mode .clock-dialog {
@@ -379,6 +376,17 @@
     to { opacity: 1; transform: translateX(0); }
   }
 
+  @keyframes todayPulse {
+    0%, 100% {
+      border-color: var(--today-border-dim);
+      box-shadow: 0 0 0 0 transparent;
+    }
+    50% {
+      border-color: var(--today-border);
+      box-shadow: 0 0 9px 1px var(--today-glow);
+    }
+  }
+
   .days-grid.anim-next {
     animation: slideFromRight 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -445,7 +453,8 @@
 
   .day-cell.today {
     border: 1.5px solid var(--today-border);
-    box-shadow: 0 0 0 1px var(--today-glow);
+    animation: todayPulse 3.2s ease-in-out infinite;
+    z-index: 2;
   }
 
   .day-num {

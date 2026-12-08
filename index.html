@@ -157,42 +157,49 @@
     flex-shrink: 0;
   }
 
-  .install-pwa-btn {
-    display: none;
-    align-items: center;
-    gap: 4px;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    border: none;
-    color: #fff;
-    height: 28px;
-    padding: 0 9px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .install-pwa-btn.visible {
-    display: flex;
-  }
-
   .icon-btn {
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text);
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     font-size: 13px;
     flex-shrink: 0;
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .icon-btn:active {
-    transform: scale(0.93);
+    transform: scale(0.92);
+  }
+
+  .theme-cyber-btn {
+    background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.18), var(--surface-2));
+    border-color: rgba(56, 189, 248, 0.38);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.14), inset 0 0 6px rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+  }
+
+  body.light-mode .theme-cyber-btn {
+    background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.16), var(--surface-2));
+    border-color: rgba(79, 70, 229, 0.35);
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.14), inset 0 0 6px rgba(79, 70, 229, 0.1);
+    color: #4f46e5;
+  }
+
+  .theme-cyber-btn svg {
+    width: 17px;
+    height: 17px;
+    filter: drop-shadow(0 0 4px currentColor);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-cyber-btn:active svg {
+    transform: rotate(45deg) scale(0.9);
   }
 
   .period-selector {
@@ -1196,7 +1203,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 11px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--border);
     gap: 10px;
   }
@@ -1214,6 +1221,9 @@
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .toast {
@@ -1252,8 +1262,7 @@
       <span class="badge">TOHKA</span>
     </div>
     <div class="header-actions">
-      <button class="install-pwa-btn" id="btnInstallPwa">📲 Instalar</button>
-      <button class="icon-btn" id="btnThemeToggle" title="Cambiar modo claro/oscuro">☀️</button>
+      <button class="icon-btn theme-cyber-btn" id="btnThemeToggle" title="Cambiar modo claro/oscuro" aria-label="Cambiar tema"></button>
       <button class="icon-btn" id="btnToday" title="Volver al corte actual">📅</button>
       <button class="icon-btn" id="btnSettings" title="Configuraciones">⚙️</button>
     </div>
@@ -1468,18 +1477,7 @@
         <div style="font-size: 13px; font-weight: 700;">Apariencia (Modo claro / oscuro)</div>
         <div style="font-size: 10.5px; color: var(--text-muted);">Alterna el tema visual de toda la aplicación</div>
       </div>
-      <button class="btn-secondary" id="btnModalThemeToggle">🌙 Oscuro</button>
-    </div>
-
-    <div class="settings-row">
-      <div>
-        <div style="font-size: 13px; font-weight: 700;">Sábados habilitados para turno rotativo</div>
-        <div style="font-size: 10.5px; color: var(--text-muted);">No suman a días base (L-V), pero permiten registrar horas extra/rotativas</div>
-      </div>
-      <label class="switch green">
-        <input type="checkbox" id="setIncludeSaturday">
-        <span class="slider"></span>
-      </label>
+      <button class="btn-secondary" id="btnModalThemeToggle"></button>
     </div>
 
     <div class="settings-row">
@@ -1570,6 +1568,20 @@ const DAYS_FULL = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Vierne
 const STORAGE_KEY = "horario_ecuador_24_23_master";
 const LEGACY_KEYS = ["horario_ecuador_24_23_v3", "horario_ecuador_24_23_v2", "horario_ecuador_24_23_v1"];
 
+const CYBER_SUN_SVG = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="4.2"/>
+  <circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 3.5" opacity="0.65"/>
+  <path d="M12 1.8v2.2M12 20v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M1.8 12h2.2M20 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"/>
+</svg>`;
+
+const CYBER_MOON_SVG = `
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20.4 14.8A8.5 8.5 0 0 1 9.2 3.6a8.5 8.5 0 1 0 11.2 11.2Z"/>
+  <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>
+  <path d="M14.5 4.2h1.5M19.8 9.5v1.5" opacity="0.7"/>
+</svg>`;
+
 let deferredInstallPrompt = null;
 let toastTimer = null;
 
@@ -1578,7 +1590,6 @@ let state = {
   customHoliday: {},
   customDayOff: {},
   settings: {
-    includeSaturday: true,
     theme: "dark"
   },
   periodEndYear: 2026,
@@ -1614,14 +1625,10 @@ function setupPWA() {
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    const btn = document.getElementById("btnInstallPwa");
-    if (btn) btn.classList.add("visible");
   });
 
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
-    const btn = document.getElementById("btnInstallPwa");
-    if (btn) btn.classList.remove("visible");
     showToast("¡App instalada correctamente!");
   });
 }
@@ -1631,8 +1638,6 @@ function triggerInstallPWA() {
     deferredInstallPrompt.prompt();
     deferredInstallPrompt.userChoice.then(() => {
       deferredInstallPrompt = null;
-      const btn = document.getElementById("btnInstallPwa");
-      if (btn) btn.classList.remove("visible");
     });
   } else {
     showToast("Abre en Chrome/Safari y toca 'Instalar' o 'Añadir a inicio'");
@@ -1647,13 +1652,16 @@ function applyTheme() {
 
   const topBtn = document.getElementById("btnThemeToggle");
   if (topBtn) {
-    topBtn.textContent = isLight ? "🌙" : "☀️";
+    topBtn.innerHTML = isLight ? CYBER_MOON_SVG : CYBER_SUN_SVG;
     topBtn.title = isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
   }
 
   const modalBtn = document.getElementById("btnModalThemeToggle");
   if (modalBtn) {
-    modalBtn.textContent = isLight ? "☀️ Claro" : "🌙 Oscuro";
+    const miniIcon = isLight
+      ? `<span style="display:inline-flex;width:14px;height:14px;color:var(--accent);">${CYBER_SUN_SVG}</span> Claro`
+      : `<span style="display:inline-flex;width:14px;height:14px;color:var(--primary);">${CYBER_MOON_SVG}</span> Oscuro`;
+    modalBtn.innerHTML = miniIcon;
   }
 }
 
@@ -1702,7 +1710,7 @@ function loadAndMigrateState() {
         state.entries = sanitizeEntries(parsed.entries);
         state.customHoliday = (parsed.customHoliday && typeof parsed.customHoliday === "object") ? parsed.customHoliday : {};
         state.customDayOff = (parsed.customDayOff && typeof parsed.customDayOff === "object") ? parsed.customDayOff : {};
-        state.settings = Object.assign({ includeSaturday: true, theme: "dark" }, parsed.settings || {});
+        state.settings = Object.assign({ theme: "dark" }, parsed.settings || {});
       }
     }
 
@@ -1849,11 +1857,7 @@ function getDayClassification(date) {
   if (isSunday) {
     isDayOff = true;
   } else if (isSaturday) {
-    if (state.customDayOff[key] !== undefined) {
-      isDayOff = Boolean(state.customDayOff[key]);
-    } else {
-      isDayOff = !state.settings.includeSaturday;
-    }
+    isDayOff = Boolean(state.customDayOff[key]);
   }
 
   const countsInBaseGoal = isWeekday && !isHoliday;
@@ -2338,7 +2342,6 @@ function handleClockPointer(clientX, clientY, isRelease = false) {
 }
 
 function bindEvents() {
-  document.getElementById("btnInstallPwa").addEventListener("click", triggerInstallPWA);
   document.getElementById("btnThemeToggle").addEventListener("click", toggleTheme);
   document.getElementById("btnModalThemeToggle").addEventListener("click", toggleTheme);
   document.getElementById("btnModalInstallPwa").addEventListener("click", triggerInstallPWA);
@@ -2517,9 +2520,8 @@ function bindEvents() {
     }
 
     if (isSaturday) {
-      const defaultDayOff = !state.settings.includeSaturday;
-      if (modalDraft.isDayOff !== defaultDayOff) {
-        state.customDayOff[key] = modalDraft.isDayOff;
+      if (modalDraft.isDayOff) {
+        state.customDayOff[key] = true;
       } else {
         delete state.customDayOff[key];
       }
@@ -2575,7 +2577,6 @@ function bindEvents() {
 
   document.getElementById("btnSettings").addEventListener("click", () => {
     applyTheme();
-    document.getElementById("setIncludeSaturday").checked = state.settings.includeSaturday;
     const totalSavedDays = Object.keys(state.entries).length;
     document.getElementById("historyStatsText").textContent = `${totalSavedDays} días guardados en el historial`;
     document.getElementById("settingsModal").classList.add("open");
@@ -2589,12 +2590,6 @@ function bindEvents() {
     if (e.target.id === "settingsModal") {
       document.getElementById("settingsModal").classList.remove("open");
     }
-  });
-
-  document.getElementById("setIncludeSaturday").addEventListener("change", (e) => {
-    state.settings.includeSaturday = e.target.checked;
-    saveState();
-    renderAll();
   });
 
   document.getElementById("btnClearPeriod").addEventListener("click", () => {
@@ -2642,6 +2637,7 @@ function bindEvents() {
         if (parsed.customDayOff) Object.assign(state.customDayOff, parsed.customDayOff);
         if (parsed.settings) state.settings = Object.assign(state.settings, parsed.settings);
         saveState();
+        applyTheme();
         renderAll();
         document.getElementById("settingsModal").classList.remove("open");
         showToast("Respaldo restaurado");

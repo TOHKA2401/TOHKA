@@ -22,12 +22,14 @@
     --text: #f1f5f9;
     --text-muted: #94a3b8;
     --primary: #38bdf8;
-    --primary-glow: rgba(56, 189, 248, 0.32);
+    --primary-glow: rgba(56, 189, 248, 0.25);
     --accent: #6366f1;
     --success: #10b981;
     --warning: #f59e0b;
     --danger: #f43f5e;
     --holiday: #a855f7;
+    --today-border: #ef4444;
+    --today-glow: rgba(239, 68, 68, 0.28);
   }
 
   body.light-mode {
@@ -39,33 +41,31 @@
     --text: #0f172a;
     --text-muted: #475569;
     --primary: #0284c7;
-    --primary-glow: rgba(2, 132, 199, 0.28);
+    --primary-glow: rgba(2, 132, 199, 0.22);
     --accent: #4f46e5;
     --success: #059669;
     --warning: #d97706;
     --danger: #e11d48;
     --holiday: #7e22ce;
+    --today-border: #dc2626;
+    --today-glow: rgba(220, 38, 38, 0.22);
   }
 
   body.light-mode header {
     background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   }
 
   body.light-mode .period-selector {
     background: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.09);
   }
 
   body.light-mode .summary-dock {
     background: #ffffff;
     border-top-color: rgba(2, 132, 199, 0.25);
-    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
   }
 
   body.light-mode .goal-card {
     background: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.08);
   }
 
   body.light-mode .goal-card.grat {
@@ -75,29 +75,25 @@
   body.light-mode .day-cell {
     background: #ffffff;
     border-color: rgba(15, 23, 42, 0.09);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
 
   body.light-mode .day-cell.month-end-block {
-    background: linear-gradient(180deg, rgba(2, 132, 199, 0.06) 0%, #ffffff 38%);
-    border-top-color: rgba(2, 132, 199, 0.34);
+    background: #ffffff;
+    border-top-color: rgba(2, 132, 199, 0.35);
   }
 
   body.light-mode .day-cell.saturday-cell {
-    background: #f5f7ff;
-    border-color: rgba(79, 70, 229, 0.22);
+    background: #f4f6fa;
+    border-color: rgba(15, 23, 42, 0.11);
   }
 
   body.light-mode .day-cell.sunday-locked {
     background: #e2e8f0;
-    border-color: rgba(15, 23, 42, 0.07);
-    box-shadow: none;
+    border-color: rgba(15, 23, 42, 0.06);
   }
 
   body.light-mode .day-cell.non-working {
-    background: #f1f5f9;
-    border-color: rgba(15, 23, 42, 0.08);
-    box-shadow: none;
+    background: #e9eef5;
   }
 
   body.light-mode .day-cell.is-holiday {
@@ -105,34 +101,13 @@
     border-color: rgba(126, 34, 206, 0.38);
   }
 
-  body.light-mode .day-cell.today {
-    background: linear-gradient(180deg, rgba(2, 132, 199, 0.14) 0%, #ffffff 68%);
-    border-color: var(--primary);
-    box-shadow: 0 0 0 1.5px var(--primary), 0 4px 12px rgba(2, 132, 199, 0.2);
-  }
-
-  body.light-mode .day-cell.today .day-num-badge {
-    color: #ffffff;
-  }
-
-  body.light-mode .h-8 { background: rgba(5, 150, 105, 0.15); color: #047857; }
-  body.light-mode .h-6 { background: rgba(2, 132, 199, 0.15); color: #0369a1; }
-  body.light-mode .h-partial { background: rgba(217, 119, 6, 0.16); color: #b45309; }
-  body.light-mode .h-extra { background: rgba(79, 70, 229, 0.16); color: #4338ca; }
-  body.light-mode .h-zero { background: rgba(225, 29, 72, 0.14); color: #be123c; }
-  body.light-mode .h-none {
-    background: #f1f5f9;
-    border: 1px solid rgba(15, 23, 42, 0.06);
-    color: #64748b;
-  }
-
-  body.light-mode .day-cell.sunday-locked .h-none {
-    background: rgba(15, 23, 42, 0.07);
-    border-color: transparent;
-  }
-
   body.light-mode .day-cell.is-holiday .day-sub {
     color: #7e22ce;
+  }
+
+  body.light-mode .day-cell.today {
+    border: 1.5px solid var(--today-border);
+    box-shadow: 0 0 0 1px var(--today-glow);
   }
 
   body.light-mode .clock-dialog {
@@ -435,8 +410,8 @@
   }
 
   .day-cell.saturday-cell {
-    background: linear-gradient(180deg, rgba(99, 102, 241, 0.09) 0%, rgba(19, 26, 42, 0.78) 100%);
-    border-color: rgba(129, 140, 248, 0.2);
+    background: rgba(27, 36, 56, 0.65);
+    border-color: rgba(255, 255, 255, 0.06);
   }
 
   .day-cell:active {
@@ -446,7 +421,6 @@
   .day-cell.empty {
     background: transparent;
     border-color: transparent;
-    box-shadow: none;
     pointer-events: none;
   }
 
@@ -470,10 +444,8 @@
   }
 
   .day-cell.today {
-    background: linear-gradient(180deg, rgba(56, 189, 248, 0.18) 0%, var(--surface) 68%);
-    border-color: var(--primary);
-    box-shadow: 0 0 0 1.5px var(--primary), 0 0 14px var(--primary-glow);
-    z-index: 2;
+    border: 1.5px solid var(--today-border);
+    box-shadow: 0 0 0 1px var(--today-glow);
   }
 
   .day-num {
@@ -481,26 +453,12 @@
     font-weight: 700;
     color: var(--text);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.05;
-    width: 100%;
-    white-space: nowrap;
-  }
-
-  .day-num-badge {
-    display: inline-flex;
     align-items: baseline;
     justify-content: center;
     gap: 2px;
-    border-radius: 6px;
-  }
-
-  .day-cell.today .day-num-badge {
-    background: var(--primary);
-    color: #0b0f19;
-    padding: 1px 6px;
-    font-weight: 800;
+    line-height: 1.05;
+    width: 100%;
+    white-space: nowrap;
   }
 
   .day-month-tag {
@@ -514,12 +472,6 @@
   .day-month-tag.month-start-pill {
     color: var(--primary);
     font-weight: 800;
-  }
-
-  .day-cell.today .day-month-tag,
-  .day-cell.today .day-month-tag.month-start-pill {
-    color: inherit;
-    opacity: 0.9;
   }
 
   .hours-pill {
@@ -558,6 +510,10 @@
   .h-extra { background: rgba(99, 102, 241, 0.3); color: #a5b4fc; }
   .h-zero { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
   .h-none { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); font-weight: 600; font-size: 10px; }
+
+  body.light-mode .h-none {
+    background: rgba(15, 23, 42, 0.05);
+  }
 
   .day-sub {
     font-size: 7.5px;
@@ -2135,7 +2091,7 @@ function renderAll(slideDir = null) {
     }
 
     cell.innerHTML = `
-      <div class="day-num"><span class="day-num-badge">${d.getDate()}${monthTag}</span></div>
+      <div class="day-num">${d.getDate()}${monthTag}</div>
       <div class="hours-pill ${pillClass} ${isLapsoPill ? "lapso-mode" : ""} ${isSundayPill ? "sunday-pill" : ""}">${pillText}</div>
       <div class="day-sub">${subLabel}</div>
     `;

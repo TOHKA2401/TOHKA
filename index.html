@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./icon-512.png">
-<title>Tohka · Horario Laboral</title>
+<title>Tohka · Horario</title>
 <style>
   :root {
     --bg: #0b0f19;
@@ -22,7 +22,7 @@
     --text: #f1f5f9;
     --text-muted: #94a3b8;
     --primary: #38bdf8;
-    --primary-glow: rgba(56, 189, 248, 0.25);
+    --primary-glow: rgba(56, 189, 248, 0.32);
     --accent: #6366f1;
     --success: #10b981;
     --warning: #f59e0b;
@@ -31,15 +31,15 @@
   }
 
   body.light-mode {
-    --bg: #f1f5f9;
+    --bg: #eef2f6;
     --surface: #ffffff;
     --surface-2: #e2e8f0;
     --surface-3: #cbd5e1;
-    --border: rgba(15, 23, 42, 0.12);
+    --border: rgba(15, 23, 42, 0.1);
     --text: #0f172a;
     --text-muted: #475569;
     --primary: #0284c7;
-    --primary-glow: rgba(2, 132, 199, 0.22);
+    --primary-glow: rgba(2, 132, 199, 0.28);
     --accent: #4f46e5;
     --success: #059669;
     --warning: #d97706;
@@ -48,29 +48,91 @@
   }
 
   body.light-mode header {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  body.light-mode .period-selector {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.09);
   }
 
   body.light-mode .summary-dock {
-    background: #e8eef5;
-    border-top-color: rgba(2, 132, 199, 0.3);
+    background: #ffffff;
+    border-top-color: rgba(2, 132, 199, 0.25);
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  body.light-mode .goal-card {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.08);
   }
 
   body.light-mode .goal-card.grat {
-    background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), #f8fafc);
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), #f8fafc);
+  }
+
+  body.light-mode .day-cell {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
 
   body.light-mode .day-cell.month-end-block {
-    background: rgba(2, 132, 199, 0.06);
-    border-top-color: rgba(2, 132, 199, 0.3);
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.06) 0%, #ffffff 38%);
+    border-top-color: rgba(2, 132, 199, 0.34);
+  }
+
+  body.light-mode .day-cell.saturday-cell {
+    background: #f5f7ff;
+    border-color: rgba(79, 70, 229, 0.22);
   }
 
   body.light-mode .day-cell.sunday-locked {
-    background: rgba(203, 213, 225, 0.45);
+    background: #e2e8f0;
+    border-color: rgba(15, 23, 42, 0.07);
+    box-shadow: none;
   }
 
   body.light-mode .day-cell.non-working {
-    background: rgba(226, 232, 240, 0.65);
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: none;
+  }
+
+  body.light-mode .day-cell.is-holiday {
+    background: #faf5ff;
+    border-color: rgba(126, 34, 206, 0.38);
+  }
+
+  body.light-mode .day-cell.today {
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.14) 0%, #ffffff 68%);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1.5px var(--primary), 0 4px 12px rgba(2, 132, 199, 0.2);
+  }
+
+  body.light-mode .day-cell.today .day-num-badge {
+    color: #ffffff;
+  }
+
+  body.light-mode .h-8 { background: rgba(5, 150, 105, 0.15); color: #047857; }
+  body.light-mode .h-6 { background: rgba(2, 132, 199, 0.15); color: #0369a1; }
+  body.light-mode .h-partial { background: rgba(217, 119, 6, 0.16); color: #b45309; }
+  body.light-mode .h-extra { background: rgba(79, 70, 229, 0.16); color: #4338ca; }
+  body.light-mode .h-zero { background: rgba(225, 29, 72, 0.14); color: #be123c; }
+  body.light-mode .h-none {
+    background: #f1f5f9;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    color: #64748b;
+  }
+
+  body.light-mode .day-cell.sunday-locked .h-none {
+    background: rgba(15, 23, 42, 0.07);
+    border-color: transparent;
+  }
+
+  body.light-mode .day-cell.is-holiday .day-sub {
+    color: #7e22ce;
   }
 
   body.light-mode .clock-dialog {
@@ -296,6 +358,10 @@
     color: #c7d2fe;
   }
 
+  body.light-mode .view-toggle-btn.lapso-active {
+    color: #4338ca;
+  }
+
   .calendar-container {
     flex: 1 1 auto;
     min-height: 0;
@@ -368,6 +434,11 @@
     border-top-color: rgba(56, 189, 248, 0.26);
   }
 
+  .day-cell.saturday-cell {
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.09) 0%, rgba(19, 26, 42, 0.78) 100%);
+    border-color: rgba(129, 140, 248, 0.2);
+  }
+
   .day-cell:active {
     transform: scale(0.95);
   }
@@ -375,12 +446,8 @@
   .day-cell.empty {
     background: transparent;
     border-color: transparent;
+    box-shadow: none;
     pointer-events: none;
-  }
-
-  .day-cell.today {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 1px var(--primary-glow);
   }
 
   .day-cell.non-working {
@@ -402,17 +469,38 @@
     background: rgba(168, 85, 247, 0.1);
   }
 
+  .day-cell.today {
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.18) 0%, var(--surface) 68%);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1.5px var(--primary), 0 0 14px var(--primary-glow);
+    z-index: 2;
+  }
+
   .day-num {
     font-size: 10.5px;
     font-weight: 700;
     color: var(--text);
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
-    gap: 2px;
     line-height: 1.05;
     width: 100%;
     white-space: nowrap;
+  }
+
+  .day-num-badge {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 6px;
+  }
+
+  .day-cell.today .day-num-badge {
+    background: var(--primary);
+    color: #0b0f19;
+    padding: 1px 6px;
+    font-weight: 800;
   }
 
   .day-month-tag {
@@ -426,6 +514,12 @@
   .day-month-tag.month-start-pill {
     color: var(--primary);
     font-weight: 800;
+  }
+
+  .day-cell.today .day-month-tag,
+  .day-cell.today .day-month-tag.month-start-pill {
+    color: inherit;
+    opacity: 0.9;
   }
 
   .hours-pill {
@@ -464,10 +558,6 @@
   .h-extra { background: rgba(99, 102, 241, 0.3); color: #a5b4fc; }
   .h-zero { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
   .h-none { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); font-weight: 600; font-size: 10px; }
-
-  body.light-mode .h-none {
-    background: rgba(15, 23, 42, 0.06);
-  }
 
   .day-sub {
     font-size: 7.5px;
@@ -1281,9 +1371,9 @@
 <div class="controls-strip">
   <div class="quick-bar">
     <div class="ec-badge" id="ecWorkingInfo">
-      🇪🇨 Días base (L-V): <strong>0 días</strong>
+      Días base: <strong>0 días</strong>
     </div>
-    <button class="view-toggle-btn" id="btnToggleCellView">🕒 Ver lapsos (Inicio-Fin)</button>
+    <button class="view-toggle-btn" id="btnToggleCellView">🕒 Intervalo de Horas</button>
   </div>
 </div>
 
@@ -1467,15 +1557,13 @@
     <div class="modal-header">
       <div>
         <div class="modal-date">Configuraciones</div>
-        <div class="modal-tag">Los meses anteriores se conservan guardados</div>
       </div>
       <button class="close-modal" id="closeSettingsModal">✕</button>
     </div>
 
     <div class="settings-row">
       <div>
-        <div style="font-size: 13px; font-weight: 700;">Apariencia (Modo claro / oscuro)</div>
-        <div style="font-size: 10.5px; color: var(--text-muted);">Alterna el tema visual de toda la aplicación</div>
+        <div style="font-size: 13px; font-weight: 700;">Apariencia</div>
       </div>
       <button class="btn-secondary" id="btnModalThemeToggle"></button>
     </div>
@@ -1495,15 +1583,13 @@
     <div class="settings-row" id="pwaHelpRow">
       <div>
         <div style="font-size: 13px; font-weight: 700;">Instalar como App en el celular</div>
-        <div style="font-size: 10.5px; color: var(--text-muted);">Menú ⋮ de Chrome → "Instalar aplicación"</div>
       </div>
       <button class="btn-secondary" id="btnModalInstallPwa">Instalar</button>
     </div>
 
     <div class="settings-row">
       <div>
-        <div style="font-size: 13px; font-weight: 700; color: var(--danger);">Limpiar solo este corte</div>
-        <div style="font-size: 10.5px; color: var(--text-muted);">No borra los meses anteriores</div>
+        <div style="font-size: 13px; font-weight: 700; color: var(--danger);">Limpiar corte actual</div>
       </div>
       <button class="btn-delete" style="padding: 7px 11px; font-size: 11.5px;" id="btnClearPeriod">Limpiar corte</button>
     </div>
@@ -1648,7 +1734,7 @@ function applyTheme() {
   const isLight = state.settings && state.settings.theme === "light";
   document.body.classList.toggle("light-mode", isLight);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f1f5f9" : "#0b0f19");
+  if (metaTheme) metaTheme.setAttribute("content", isLight ? "#eef2f6" : "#0b0f19");
 
   const topBtn = document.getElementById("btnThemeToggle");
   if (topBtn) {
@@ -1911,10 +1997,10 @@ function renderAll(slideDir = null) {
 
   const viewToggleBtn = document.getElementById("btnToggleCellView");
   if (state.showLapsoView) {
-    viewToggleBtn.textContent = "⏱️ Ver horas netas";
+    viewToggleBtn.textContent = "⏱️ Total Horas";
     viewToggleBtn.classList.add("lapso-active");
   } else {
-    viewToggleBtn.textContent = "🕒 Ver lapsos (Inicio-Fin)";
+    viewToggleBtn.textContent = "🕒 Intervalo de Horas";
     viewToggleBtn.classList.remove("lapso-active");
   }
 
@@ -1947,7 +2033,7 @@ function renderAll(slideDir = null) {
   const contractTarget = workingDaysCount * 6;
   const gratTarget = workingDaysCount * 8;
 
-  document.getElementById("ecWorkingInfo").innerHTML = `🇪🇨 Días base (L-V): <strong>${workingDaysCount} días</strong>`;
+  document.getElementById("ecWorkingInfo").innerHTML = `Días base: <strong>${workingDaysCount} días</strong>`;
 
   const grid = document.getElementById("daysGrid");
   grid.innerHTML = "";
@@ -1987,10 +2073,13 @@ function renderAll(slideDir = null) {
     if (isEndMonthBlock && !info.isSunday && !info.isDayOff) {
       cell.classList.add("month-end-block");
     }
-    if (key === todayKey) cell.classList.add("today");
+    if (info.isSaturday && !info.isDayOff) {
+      cell.classList.add("saturday-cell");
+    }
     if (info.isSunday) cell.classList.add("sunday-locked");
     else if (info.isDayOff) cell.classList.add("non-working");
     if (info.isHoliday) cell.classList.add("is-holiday");
+    if (key === todayKey) cell.classList.add("today");
 
     let pillClass = "h-none";
     let pillText = "+";
@@ -2046,7 +2135,7 @@ function renderAll(slideDir = null) {
     }
 
     cell.innerHTML = `
-      <div class="day-num">${d.getDate()}${monthTag}</div>
+      <div class="day-num"><span class="day-num-badge">${d.getDate()}${monthTag}</span></div>
       <div class="hours-pill ${pillClass} ${isLapsoPill ? "lapso-mode" : ""} ${isSundayPill ? "sunday-pill" : ""}">${pillText}</div>
       <div class="day-sub">${subLabel}</div>
     `;

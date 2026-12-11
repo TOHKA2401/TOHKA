@@ -2310,9 +2310,9 @@ function openClockPicker(target) {
     clockPickerState.hour = Number.isFinite(h) ? h : 8;
     clockPickerState.minute = Number.isFinite(m) ? m : 0;
   } else if (target === "end" && modalDraft.startTime && modalDraft.startTime.includes(":")) {
-    const [sh, sm] = modalDraft.startTime.split(":").map(Number);
+    const [sh] = modalDraft.startTime.split(":").map(Number);
     clockPickerState.hour = ((Number.isFinite(sh) ? sh : 8) + 8) % 24;
-    clockPickerState.minute = Number.isFinite(sm) ? sm : 0;
+    clockPickerState.minute = 0;
   } else {
     clockPickerState.hour = target === "start" ? 8 : 16;
     clockPickerState.minute = 0;
@@ -2409,6 +2409,7 @@ function handleClockPointer(clientX, clientY, isRelease = false) {
     const sector = Math.round(angle / 30) % 12;
     const isInner = dist < rect.width * 0.32;
     clockPickerState.hour = isInner ? sector + 12 : sector;
+    clockPickerState.minute = 0;
     renderClockFace();
 
     if (isRelease) {
@@ -2499,8 +2500,10 @@ function bindEvents() {
 
   const clockFace = document.getElementById("clockFace");
   let isDraggingClock = false;
+  let lastTouchTime = 0;
 
   clockFace.addEventListener("mousedown", (e) => {
+    if (Date.now() - lastTouchTime < 500) return;
     isDraggingClock = true;
     handleClockPointer(e.clientX, e.clientY, false);
   });
@@ -2515,21 +2518,27 @@ function bindEvents() {
   });
 
   clockFace.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    lastTouchTime = Date.now();
     isDraggingClock = true;
     const t = e.touches[0];
     handleClockPointer(t.clientX, t.clientY, false);
-  }, { passive: true });
+  }, { passive: false });
   clockFace.addEventListener("touchmove", (e) => {
     if (!isDraggingClock) return;
+    e.preventDefault();
+    lastTouchTime = Date.now();
     const t = e.touches[0];
     handleClockPointer(t.clientX, t.clientY, false);
-  }, { passive: true });
+  }, { passive: false });
   clockFace.addEventListener("touchend", (e) => {
     if (!isDraggingClock) return;
+    e.preventDefault();
+    lastTouchTime = Date.now();
     isDraggingClock = false;
     const t = e.changedTouches[0];
     handleClockPointer(t.clientX, t.clientY, true);
-  });
+  }, { passive: false });
 
   document.getElementById("clockBoxHour").addEventListener("click", () => {
     clockPickerState.mode = "hour";

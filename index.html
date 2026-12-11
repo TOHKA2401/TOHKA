@@ -341,7 +341,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 4px 10px 6px;
+    padding: 4px 6px 6px;
     touch-action: pan-y;
     overflow: hidden;
   }
@@ -364,7 +364,7 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     grid-template-rows: repeat(5, minmax(0, 1fr));
-    gap: 4px;
+    gap: 3px;
     will-change: transform, opacity;
   }
 
@@ -401,7 +401,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 3px 3px;
+    padding: 3px 0px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -488,10 +488,10 @@
   .hours-pill {
     font-size: 10px;
     font-weight: 800;
-    padding: 2px 4px;
+    padding: 2px 3px;
     border-radius: 6px;
-    width: 94%;
-    max-width: 94%;
+    width: 95%;
+    max-width: 95%;
     min-height: 20px;
     display: flex;
     align-items: center;
@@ -499,20 +499,25 @@
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
     line-height: 1.2;
+    font-variant-numeric: tabular-nums;
   }
 
   .hours-pill.lapso-mode {
     font-size: 8.5px;
     letter-spacing: -0.3px;
-    padding: 2px 3px;
+    padding: 2px 1px;
+  }
+
+  .hours-pill.lapso-mode.long-range {
+    font-size: 7.4px;
+    letter-spacing: -0.45px;
   }
 
   .hours-pill.sunday-pill {
     font-size: 8.5px;
     letter-spacing: -0.25px;
-    padding: 2px 2px;
+    padding: 2px 1px;
   }
 
   .h-8 { background: rgba(16, 185, 129, 0.24); color: #34d399; }
@@ -522,20 +527,34 @@
   .h-zero { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
   .h-none { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); font-weight: 600; font-size: 10px; }
 
+  body.light-mode .h-8 { background: rgba(16, 185, 129, 0.2); color: #047857; }
+  body.light-mode .h-6 { background: rgba(2, 132, 199, 0.18); color: #0369a1; }
+  body.light-mode .h-partial { background: rgba(217, 119, 6, 0.2); color: #b45309; }
+  body.light-mode .h-extra { background: rgba(79, 70, 229, 0.18); color: #4338ca; }
+  body.light-mode .h-zero { background: rgba(225, 29, 72, 0.16); color: #be123c; }
   body.light-mode .h-none {
-    background: rgba(15, 23, 42, 0.05);
+    background: rgba(15, 23, 42, 0.06);
+    color: #475569;
   }
 
   .day-sub {
-    font-size: 7.5px;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
     color: var(--text-muted);
-    max-width: 98%;
-    min-height: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 9px;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
     line-height: 1.05;
     text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .day-sub.long-range {
+    font-size: 6.2px;
+    letter-spacing: -0.4px;
   }
 
   .day-cell.is-holiday .day-sub {
@@ -906,6 +925,10 @@
     border-color: #22c55e;
     color: #4ade80;
     background: rgba(34, 197, 94, 0.14);
+  }
+
+  body.light-mode .pause-status-pill.active {
+    color: #15803d;
   }
 
   .net-total-box {
@@ -1340,7 +1363,7 @@
     <div class="ec-badge" id="ecWorkingInfo">
       Días base: <strong>0 días</strong>
     </div>
-    <button class="view-toggle-btn" id="btnToggleCellView">🕒 Intervalo de Horas</button>
+    <button class="view-toggle-btn" id="btnToggleCellView">⏱️ Vista: Total Horas</button>
   </div>
 </div>
 
@@ -1964,10 +1987,10 @@ function renderAll(slideDir = null) {
 
   const viewToggleBtn = document.getElementById("btnToggleCellView");
   if (state.showLapsoView) {
-    viewToggleBtn.textContent = "⏱️ Total Horas";
+    viewToggleBtn.textContent = "🕒 Vista: Intervalo";
     viewToggleBtn.classList.add("lapso-active");
   } else {
-    viewToggleBtn.textContent = "🕒 Intervalo de Horas";
+    viewToggleBtn.textContent = "⏱️ Vista: Total Horas";
     viewToggleBtn.classList.remove("lapso-active");
   }
 
@@ -2051,6 +2074,7 @@ function renderAll(slideDir = null) {
     let pillClass = "h-none";
     let pillText = "+";
     let isLapsoPill = false;
+    let isLongLapso = false;
     let isSundayPill = false;
 
     if (info.isSunday) {
@@ -2069,6 +2093,7 @@ function renderAll(slideDir = null) {
       if (state.showLapsoView && entry && entry.startTime && entry.endTime) {
         pillText = formatCompactLapso(entry.startTime, entry.endTime);
         isLapsoPill = true;
+        isLongLapso = pillText.length >= 8;
       } else {
         pillText = formatHours(effectiveHours);
       }
@@ -2082,6 +2107,7 @@ function renderAll(slideDir = null) {
     const monthTag = `<span class="day-month-tag ${isMonthBoundary ? "month-start-pill" : ""}">${MONTHS_SHORT[d.getMonth()]}</span>`;
 
     let subLabel = "";
+    let isLongSub = false;
     if (info.isSunday) {
       subLabel = "";
     } else if (info.isDayOff) {
@@ -2089,11 +2115,12 @@ function renderAll(slideDir = null) {
     } else if (entry && entry.startTime && entry.endTime) {
       if (state.showLapsoView) {
         const holPrefix = info.isHoliday ? "🎉 " : "";
-        subLabel = `${holPrefix}${formatHours(effectiveHours)} netas`;
+        subLabel = `${holPrefix}${formatHours(effectiveHours)}`;
       } else {
-        const pauseTag = entry.hasPause ? " -1h" : "";
-        const holPrefix = info.isHoliday ? "🎉 " : "";
-        subLabel = `${holPrefix}${entry.startTime}-${entry.endTime}${pauseTag}`;
+        const compactRange = formatCompactLapso(entry.startTime, entry.endTime);
+        const pauseTag = (entry.hasPause && compactRange.length <= 6) ? " -1h" : "";
+        subLabel = `${compactRange}${pauseTag}`;
+        isLongSub = subLabel.length >= 8;
       }
     } else if (info.isHoliday) {
       subLabel = holidayName || "Feriado";
@@ -2103,8 +2130,8 @@ function renderAll(slideDir = null) {
 
     cell.innerHTML = `
       <div class="day-num">${d.getDate()}${monthTag}</div>
-      <div class="hours-pill ${pillClass} ${isLapsoPill ? "lapso-mode" : ""} ${isSundayPill ? "sunday-pill" : ""}">${pillText}</div>
-      <div class="day-sub">${subLabel}</div>
+      <div class="hours-pill ${pillClass} ${isLapsoPill ? "lapso-mode" : ""} ${isLongLapso ? "long-range" : ""} ${isSundayPill ? "sunday-pill" : ""}">${pillText}</div>
+      <div class="day-sub ${isLongSub ? "long-range" : ""}">${subLabel}</div>
     `;
 
     if (!info.isSunday) {

@@ -2117,9 +2117,7 @@ function renderAll(slideDir = null) {
         const holPrefix = info.isHoliday ? "🎉 " : "";
         subLabel = `${holPrefix}${formatHours(effectiveHours)}`;
       } else {
-        const compactRange = formatCompactLapso(entry.startTime, entry.endTime);
-        const pauseTag = (entry.hasPause && compactRange.length <= 6) ? " -1h" : "";
-        subLabel = `${compactRange}${pauseTag}`;
+        subLabel = formatCompactLapso(entry.startTime, entry.endTime);
         isLongSub = subLabel.length >= 8;
       }
     } else if (info.isHoliday) {
